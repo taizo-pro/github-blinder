@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Blinder Icons Generator</title>
+</head>
+<body>
+  <h2>アイコン生成</h2>
+  <p>下のボタンをクリックして各サイズのアイコンをダウンロードしてください</p>
+  <button onclick="downloadIcon(16)">icon16.png をダウンロード</button>
+  <button onclick="downloadIcon(48)">icon48.png をダウンロード</button>
+  <button onclick="downloadIcon(128)">icon128.png をダウンロード</button>
+
+  <script>
+    function createIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // 背景（濃いグレー）
+      ctx.fillStyle = '#24292e';
+      ctx.fillRect(0, 0, size, size);
+
+      // 目隠しアイコン（簡略化された目と斜線）
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const scale = size / 128;
+
+      // 目の形（楕円）
+      ctx.strokeStyle = '#58a6ff';
+      ctx.fillStyle = '#0d1117';
+      ctx.lineWidth = 3 * scale;
+
+      // 外側の楕円
+      ctx.beginPath();
+      ctx.ellipse(centerX, centerY, size * 0.4, size * 0.25, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 斜めの線（目隠し効果）
+      ctx.strokeStyle = '#f85149';
+      ctx.lineWidth = 4 * scale;
+      ctx.beginPath();
+      ctx.moveTo(size * 0.2, size * 0.2);
+      ctx.lineTo(size * 0.8, size * 0.8);
+      ctx.stroke();
+
+      return canvas;
+    }
+
+    function downloadIcon(size) {
+      const canvas = createIcon(size);
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `icon${size}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
+</body>
+</html>

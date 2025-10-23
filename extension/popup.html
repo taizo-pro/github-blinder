@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Blinder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>GitHub Blinder</h1>
+    </header>
+
+    <div class="toggle-section">
+      <label class="toggle-label">
+        <input type="checkbox" id="enableToggle">
+        <span>機能を有効にする</span>
+      </label>
+    </div>
+
+    <!-- Repository Section -->
+    <section class="filter-section">
+      <h2>非表示にするRepository</h2>
+      <div id="repoList" class="item-list"></div>
+      <div class="add-item">
+        <input
+          type="text"
+          id="repoInput"
+          placeholder="例: organization/repository"
+          class="item-input"
+        >
+        <button id="addRepoBtn" class="add-btn">追加</button>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="filter-section">
+      <h2>非表示にするTeam</h2>
+      <div id="teamList" class="item-list"></div>
+      <div class="add-item">
+        <input
+          type="text"
+          id="teamInput"
+          placeholder="例: organization/team"
+          class="item-input"
+        >
+        <button id="addTeamBtn" class="add-btn">追加</button>
+      </div>
+    </section>
+
+    <div id="message" class="message"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
